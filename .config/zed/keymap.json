@@ -1,30 +1,32 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
 [
   {
-    "context": "Editor && VimControl && !VimWaiting && !menu",
+    "context": "Editor && vim_mode == normal",
     "bindings": {
-      // use displaylines instead of real lines
-      "j": ["vim::Down", { "display_lines": true }],
-      "k": ["vim::Up", { "display_lines": true }]
-    }
-  },
-  {
-    "context": "VimControl && !menu",
-    "bindings": {
-      "space space": "file_finder::Toggle"
-    }
+      "space space": "file_finder::Toggle",
+      "space |": "pane::SplitVertical",
+      "space -": "pane::SplitHorizontal",
+      "space .": "workspace::NewSearch",
+    },
   },
   {
     "context": "Workspace",
     "bindings": {
-      "ctrl-s": "workspace::Save"
-    }
+      "ctrl-s": "workspace::Save",
+    },
   },
   {
     "bindings": {
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
-      "ctrl-j": "workspace::ActivatePaneDown"
-    }
-  }
+      "ctrl-j": "workspace::ActivatePaneDown",
+    },
+  },
 ]
