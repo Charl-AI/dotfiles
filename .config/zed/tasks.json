@@ -1,0 +1,43 @@
+// Zed tasks
+//
+// lazygit runs inside a persistent tmux session (`new-session -A` attaches
+// when it already exists), so only the first invocation pays the startup
+// cost on slow remote hosts. Spawned from keymap.json (`space g`) with
+// `reveal_target: "center"` so it opens as an ordinary tab instead of the
+// terminal dock. `set-option status off` is session-scoped: it hides the
+// tmux status bar in this session only.
+[
+  {
+    "label": "git",
+    "command": "tmux new-session -A -s zed-git lazygit \\; set-option status off",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "on_success",
+    "show_summary": false,
+    "show_command": false,
+  },
+  {
+    "label": "slurm",
+    "command": "tmux new-session -A -s zed-slurm lazyslurm \\; set-option status off",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "on_success",
+    "show_summary": false,
+    "show_command": false,
+  },
+  {
+    "label": "claude",
+    "command": "tmux new-session -A -s zed-claude claude \\; set-option status off",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "on_success",
+    "show_summary": false,
+    "show_command": false,
+  },
+]
