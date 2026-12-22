@@ -56,25 +56,11 @@ NB: on some machines, you may not have `brew` available and may not be able to h
 
 To update, simply pull the latest version of the repo and re-run the install script. It is not always necessary to perform the latter step, but the script is idempotent, so doing so won't create any problems.
 
-## Developing
-
-To test out the dotfiles in a sandboxed environment, you can use docker to build a container with:
-
-`docker build -f .devcontainer/Dockerfile . -t dotfiles-test`
-
-This container is simply an Ubuntu environment with a user called 'vscode'. Then you can run the container with:
-
-`docker run -it dotfiles-test`
-
-Running the container will install the dotfiles, then open an interactive tmux session in the container.
-
-To test out the dotfiles with vscode devcontainers, run `Remote Containers: Rebuild and Reopen in Container` from the vscode command palette to create a container with the dotfiles installed. This requires Docker and the vscode remote development - containers extension. You will need to have set this repository and install script in settings, e.g. `{"dotfiles.repository": "Charl-AI", "remote.containers.dotfiles.repository": "Charl-AI/dotfiles",}`. NOTE: this will install the dotfiles latest version from GitHub, so un-pushed changes will not show up with this method (whereas they will with the above method).
-
 ## MacOS
 
 Apple laptops are great, but for a while I found MacOS frustrating. These are my current settings to alleviate the pain:
 
-- [Karabiner](https://karabiner-elements.pqrs.org/) is for keyboard remapping and my `karabiner.json` is saved in this repo. The general idea is to map caps to cmd and esc most of the time, but change it to ctrl and esc when in the terminal. This gives a pretty close experience to linux. Make sure to disable the default keymap for ctrl-space (input switching) in settings, as this clashes with my tmux prefix.
+- Disable the default keymap for ctrl-space (input switching) in settings, as this clashes with my tmux prefix.
 
 - [Alt-Tab](https://alt-tab-macos.netlify.app/) and [rectangle](https://rectangleapp.com/) are both pretty useful to improve window management on MacOS. In rectangle, I like to map cmd-{up,down,left,right} to snap windows a bit like the super key in gnome.
 

@@ -32,6 +32,10 @@ function conda
 end
 
 # to use GNU utils instead of BSD utils
-set --global --export PATH $HOMEBREW_PREFIX/opt/grep/libexec/gnubin $PATH
+if test -d "$HOMEBREW_PREFIX/opt/grep/libexec/gnubin"
+    set --global --export PATH $HOMEBREW_PREFIX/opt/grep/libexec/gnubin $PATH
+end
 
-fzf --fish | source
+if type -q fzf
+    fzf --fish | source
+end

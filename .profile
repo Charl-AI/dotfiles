@@ -7,7 +7,14 @@ export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 export FZF_DEFAULT_OPTS='--style=full --cycle --layout=reverse --border=none --height=~50% --preview-window=wrap --marker="*"'
 
 # add homebrew-installed packages to PATH
-eval "$(/opt/homebrew/bin/brew shellenv)" || echo "homebrew not found"
+# (Apple silicon, Linux, and Intel mac locations)
+for brew_path in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew /usr/local/bin/brew; do
+  if [ -x "$brew_path" ]; then
+    eval "$("$brew_path" shellenv)"
+    break
+  fi
+done
+unset brew_path
 
 # add Racket to PATH
 if [ -d "/Applications/Racket v8.15/bin" ]; then
@@ -34,6 +41,12 @@ if [ -n "$BASH_VERSION" ]; then
 fi
 
 # only hand over to fish in an interactive terminal (not scripts or Claude Code)
-if [ -t 0 ] && [ -z "$CLAUDECODE" ]; then
-  exec fish
-fi
+# NB: check fish exists first, because a failed exec kills the login shell,
+# which would lock us out of machines without fish
+case $- in
+  *i*)
+    if [ -t 0 ] && [ -z "$CLAUDECODE" ] && command -v fish >/dev/null 2>&1; then
+      exec fish
+    fi
+    ;;
+esac

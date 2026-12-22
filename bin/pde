@@ -43,25 +43,29 @@ SESSION_NAME=${1:-$DEFAULT_SESSION_NAME} # name given as arg overrides basename 
 SESSION_NAME="${SESSION_NAME//./_}" # Replace dots with underscores
 SESSION_NAME="${SESSION_NAME// /_}" # Replace spaces with underscores
 
-if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
+# "=" makes tmux match the name exactly, otherwise "foo" would match "foobar".
+# The trailing ":" marks it as a session name (rather than a window or pane)
+TARGET="=$SESSION_NAME:"
+
+if tmux has-session -t "$TARGET" 2>/dev/null; then
   if [[ -n $TMUX ]]; then
-    tmux switch-client -t "$SESSION_NAME"
+    tmux switch-client -t "$TARGET"
   else
-    tmux attach -t "$SESSION_NAME"
+    tmux attach -t "$TARGET"
   fi
 else
   tmux new-session -s "$SESSION_NAME" -n nvim -d
-  tmux new-window -t "$SESSION_NAME":1 -n lazygit
-  tmux new-window -t "$SESSION_NAME":2 -n shell
-  tmux new-window -t "$SESSION_NAME":3 -n claude
-  tmux select-pane -t "$SESSION_NAME":2.0
-  tmux send-keys -t "$SESSION_NAME":0 'nvim' C-m
-  tmux send-keys -t "$SESSION_NAME":1 'lazygit' C-m
-  tmux send-keys -t "$SESSION_NAME":3 'claude' C-m
+  tmux new-window -t "$TARGET"1 -n lazygit
+  tmux new-window -t "$TARGET"2 -n shell
+  tmux new-window -t "$TARGET"3 -n claude
+  tmux select-pane -t "$TARGET"2.0
+  tmux send-keys -t "$TARGET"0 'nvim' C-m
+  tmux send-keys -t "$TARGET"1 'lazygit' C-m
+  tmux send-keys -t "$TARGET"3 'claude' C-m
 
   if [[ -n $TMUX ]]; then
-    tmux switch-client -t "$SESSION_NAME"
+    tmux switch-client -t "$TARGET"
   else
-    tmux attach -t "$SESSION_NAME"
+    tmux attach -t "$TARGET"
   fi
 fi

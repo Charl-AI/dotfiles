@@ -126,14 +126,19 @@ map("n", "<leader>D", vim.diagnostic.setqflist, { desc = "[D]iagnostics (all)" }
 -- Now we can copy-delete-paste without losing the first copy
 -- To paste from the delete registers use "dp, "cp, "xp
 -- The default delete registers of " and - still work as expected
-map({ "n", "v" }, "d", '"dd')
-map({ "n", "v" }, "D", '"dD')
-
-map({ "n", "v" }, "x", '"xx')
-map({ "n", "v" }, "X", '"xX')
-
-map({ "n", "v" }, "c", '"cc')
-map({ "n", "v" }, "C", '"cC')
+-- Explicitly chosen registers (e.g. "add or "_dd) are respected, except for the
+-- clipboard ones, which look the same as no register with clipboard=unnamedplus
+local default_registers = { ['"'] = true, ["+"] = true, ["*"] = true }
+for _, key in ipairs({ "d", "x", "c" }) do
+  for _, lhs in ipairs({ key, key:upper() }) do
+    map({ "n", "v" }, lhs, function()
+      if default_registers[vim.v.register] then
+        return '"' .. key .. lhs
+      end
+      return lhs
+    end, { expr = true })
+  end
+end
 
 -- search in only the visible screen, respecting the scrolloff setting.
 -- The window will never scroll when searching with this function.
@@ -163,7 +168,7 @@ map({ "n", "v" }, "?", screen_search, { desc = "" })
 -- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.on_yank()
   end,
   pattern = "*",
 })
@@ -192,15 +197,6 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.formatoptions = "tcqjr"
   end,
   pattern = "*",
-})
-
--- set lisp mode for lisp languages
--- this treats hyphens as part of the word and improves indentation
-vim.api.nvim_create_autocmd("FileType", {
-  callback = function()
-    vim.opt_local.lisp = true
-  end,
-  pattern = { "*.fnl", "*.lisp", "*.clj", "*.scm", "*.rkt" },
 })
 
 -- scrolloff at end of file (based on Aasim-A/scrollEOF.nvim)

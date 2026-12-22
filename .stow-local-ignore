@@ -2,8 +2,6 @@
 \.gitignore
 \.gitmodules
 
-\.devcontainer
-
 ^/.Brewfile
 ^/install.sh
 ^/README.*
