@@ -16,7 +16,9 @@ vim.lsp.config("luals", {
     },
   },
 })
+
 vim.lsp.enable("luals")
+vim.lsp.enable("julials")
 vim.lsp.enable("pyright")
 vim.lsp.enable("ruff")
 vim.lsp.enable("rust_analyzer")

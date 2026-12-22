@@ -73,12 +73,6 @@ map({ "n", "t" }, "<C-l>", "<cmd>wincmd l<cr>", { desc = "Go to right window" })
 -- use esc to go to normal mode in terminal
 map("t", "<esc>", [[<C-\><C-n>]])
 
--- Resize window using <ctrl> arrow keys
-map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
-map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
-map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease window width" })
-map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
-
 -- move cursor with alt-hjkl in insert mode
 map({ "i", "c", "t" }, "<M-h>", "<Left>", { silent = false, noremap = false, desc = "Left" })
 map({ "i", "c", "t" }, "<M-j>", "<Down>", { silent = false, noremap = false, desc = "Down" })

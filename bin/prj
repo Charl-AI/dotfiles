@@ -35,7 +35,7 @@ display_help() {
   echo ""
 }
 
-DEFAULT_SEARCH_DIRS=("$HOME" "$HOME/projects" "/data" "/data2")
+DEFAULT_SEARCH_DIRS=("$HOME" "$HOME/projects" "/data" "/data2" "$HOME/Documents")
 
 for arg in "$@"; do
   case $arg in

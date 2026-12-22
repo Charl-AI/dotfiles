@@ -7,7 +7,13 @@ export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 export FZF_DEFAULT_OPTS='--style=full --cycle --layout=reverse --border=none --height=~50% --preview-window=wrap --marker="*"'
 
 # add homebrew-installed packages to PATH
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)" || echo "homebrew not found"
+eval "$(/opt/homebrew/bin/brew shellenv)" || echo "homebrew not found"
+
+# add Racket to PATH
+if [ -d "/Applications/Racket v8.15/bin" ]; then
+  export PATH="/Applications/Racket v8.15/bin:$PATH"
+fi
+
 
 # set PATH so it includes user's private bin if it exists
 if [ -d "$HOME/bin" ]; then
@@ -25,4 +31,9 @@ if [ -n "$BASH_VERSION" ]; then
   if [ -f "$HOME/.bashrc" ]; then
     . "$HOME/.bashrc"
   fi
+fi
+
+# only hand over to fish in an interactive terminal (not scripts or Claude Code)
+if [ -t 0 ] && [ -z "$CLAUDECODE" ]; then
+  exec fish
 fi

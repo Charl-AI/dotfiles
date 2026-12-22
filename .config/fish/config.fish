@@ -31,5 +31,7 @@ function conda
     echo "No conda installation found in $CONDA_PATH"
 end
 
+# to use GNU utils instead of BSD utils
+set --global --export PATH $HOMEBREW_PREFIX/opt/grep/libexec/gnubin $PATH
 
 fzf --fish | source
