@@ -33,9 +33,9 @@ ruff = "latest"
 rust-analyzer = "latest"
 shfmt = "latest"
 stylua = "latest"
+ty = "latest"
 "npm:bibtex-tidy" = "latest"
 "npm:prettier" = "latest"
-"npm:pyright" = "latest"
 
 # Symlinks into this repo. An empty entry means "same path under dotfiles.root"
 [dotfiles]

@@ -19,8 +19,8 @@ vim.lsp.config("luals", {
 
 vim.lsp.enable("luals")
 vim.lsp.enable("julials")
-vim.lsp.enable("pyright")
 vim.lsp.enable("ruff")
+vim.lsp.enable("ty")
 if vim.fn.executable("cargo") == 1 then -- its config fails without cargo
   vim.lsp.enable("rust_analyzer")
 end
