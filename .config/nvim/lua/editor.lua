@@ -71,7 +71,7 @@ require("mini.indentscope").setup({
 })
 
 require("mini.pick").setup({
-  mappings = { scroll_down = "<C-d>", scroll_up = "<C-u>" },
+  mappings = { scroll_down = "<C-d>", scroll_up = "<C-u>", delete_left = "" }, -- <C-u> would clash
   window = { config = { width = 1000, height = 15 } },
 })
 

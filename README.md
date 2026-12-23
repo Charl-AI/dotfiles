@@ -58,6 +58,15 @@ Plugins are managed by the built-in `vim.pack`, with exact versions in `nvim-pac
 :packupdate ++lockfile      " match the lockfile, after pulling changes from another machine
 ```
 
+To change language servers for one project, use `:lsp enable` and `:lsp disable`, or add a `.nvim.lua` to the project to make it permanent:
+
+```lua
+vim.lsp.enable("ty", false)
+vim.lsp.enable("pyright") -- install it with the project's mise.toml or virtualenv
+```
+
+When nvim finds a new `.nvim.lua`, press `v` to view it, run `:trust`, then `:restart`.
+
 The Julia language server needs installing separately:
 
 ```bash

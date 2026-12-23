@@ -12,6 +12,7 @@ opt.completeopt = "menuone,noselect,fuzzy,nosort"
 opt.confirm = true
 opt.cursorline = true
 opt.expandtab = true
+opt.exrc = true -- load a project's .nvim.lua, after asking whether to trust it
 opt.grepformat = "%f:%l:%c:%m"
 opt.grepprg = "rg --vimgrep"
 opt.ignorecase = true

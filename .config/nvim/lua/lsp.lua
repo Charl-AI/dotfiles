@@ -25,22 +25,7 @@ require("conform").setup({
     sh = { "shfmt" },
     markdown = { "prettier" },
     bib = { "bibtex-tidy" },
-
-    -- use ruff if available, else isort and black
-    python = function(bufnr)
-      local formatters = {}
-      if require("conform").get_formatter_info("ruff_organize_imports", bufnr).available then
-        table.insert(formatters, "ruff_organize_imports")
-      else
-        table.insert(formatters, "isort")
-      end
-      if require("conform").get_formatter_info("ruff_format", bufnr).available then
-        table.insert(formatters, "ruff_format")
-      else
-        table.insert(formatters, "black")
-      end
-      return formatters
-    end,
+    python = { "ruff_organize_imports", "ruff_format" },
 
     -- "_" is for filetypes without any other formatters
     ["_"] = {
@@ -56,13 +41,24 @@ require("conform").setup({
   end,
 })
 
+-- My style preferences, unless the project has its own config
+local function default_args(config_files, args)
+  return function(_, ctx)
+    return vim.fs.root(ctx.dirname, config_files) and {} or args
+  end
+end
+
 require("conform").formatters.shfmt = {
-  prepend_args = { "--indent=2", "--case-indent" },
+  prepend_args = default_args({ ".editorconfig" }, { "--indent=2", "--case-indent" }),
 }
 
 require("conform").formatters.stylua = {
-  prepend_args = { "--indent-type=Spaces", "--indent-width=2" },
+  prepend_args = default_args(
+    { "stylua.toml", ".stylua.toml", ".editorconfig" },
+    { "--indent-type=Spaces", "--indent-width=2" }
+  ),
 }
+
 vim.api.nvim_create_user_command("FormatToggle", function()
   if vim.g.disable_autoformat == true then
     vim.g.disable_autoformat = false
