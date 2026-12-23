@@ -11,6 +11,9 @@ fish = "latest"
 tmux = "latest"
 fzf = "latest"
 ripgrep = "latest"
+watchexec = "latest"
+"conda:htop" = "latest" # from conda-forge, but doesn't need conda
+"conda:watch" = { version = "latest", os = ["macos"] } # linux has it already
 
 # git
 gh = "latest"
@@ -50,11 +53,11 @@ ty = "latest"
 "~/.config/nvim" = {}
 "~/bin" = {}
 
-# Things that aren't available as mise tools. Linux servers generally have these
-# already, and installing them would need sudo, so this is mac only.
+# Mac apps. mise installs these itself, so Homebrew isn't needed
+[bootstrap.brew]
+adopt = true # keep apps that are already installed, instead of replacing them
+
 [bootstrap.packages]
-"brew:bash" = { os = "macos" } # macOS ships bash 3.2, which is too old for bin/prj
-"brew:fennel" = { os = "macos" }
-"brew:htop" = { os = "macos" }
-"brew:watch" = { os = "macos" }
-"brew:wget" = { os = "macos" }
+"brew-cask:hyperkey" = { os = "macos" }
+"brew-cask:logi-options+" = { os = "macos" } # its installer asks for sudo
+"brew-cask:wezterm" = { os = "macos" }

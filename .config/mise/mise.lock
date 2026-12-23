@@ -2,6 +2,98 @@
 
 lockfile_version = 5
 
+[conda-packages.linux-arm64."_openmp_mutex-4.5-20_gnu@c0a10c7ebd82c33a94bf80669094e8e6"]
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda"
+checksum = "sha256:a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068"
+
+[conda-packages.linux-arm64."libgcc-16.2.0-h205dda4_9@c0a10c7ebd82c33a94bf80669094e8e6"]
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_9.conda"
+checksum = "sha256:e1e1e2bc30285429bf9b21b39168d6e9680d60af7d578d057ea521c94b4ccddb"
+
+[conda-packages.linux-arm64."libgomp-16.2.0-h8acb6b2_9@c0a10c7ebd82c33a94bf80669094e8e6"]
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_9.conda"
+checksum = "sha256:787e064731d56b8894e04c22bf07e33f80700910ddc9ffba0edcd17b3cd09867"
+
+[conda-packages.linux-arm64."libnl-3.11.0-he30d5cf_1@c0a10c7ebd82c33a94bf80669094e8e6"]
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libnl-3.11.0-he30d5cf_1.conda"
+checksum = "sha256:d5a50ee7a82e8fb98069b51af2e28a2360cd9f67c3fb4376ecea75598f0c3ef6"
+
+[conda-packages.linux-arm64."ncurses-6.6-h2b6f883_1@c0a10c7ebd82c33a94bf80669094e8e6"]
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/ncurses-6.6-h2b6f883_1.conda"
+checksum = "sha256:d69a04914139627f0a6bfd19412d6c7f1e37edc896af84a6011e07e8bc1e69fa"
+
+[conda-packages.linux-x64."_openmp_mutex-4.5-20_gnu@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda"
+checksum = "sha256:1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9"
+
+[conda-packages.linux-x64."libgcc-16.2.0-ha9f2e26_9@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_9.conda"
+checksum = "sha256:3f721811420284f9e13064296a63f5e0125b13773fe1bd4414f4b439e36e4743"
+
+[conda-packages.linux-x64."libgomp-16.2.0-he0feb66_9@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_9.conda"
+checksum = "sha256:c8d4953ae0ee912dc315af0452a1554dde8d2c3ae41a08c1991da633f68784be"
+
+[conda-packages.linux-x64."libnl-3.11.0-hb03c661_1@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libnl-3.11.0-hb03c661_1.conda"
+checksum = "sha256:d0f2fd77aad83641c11bc3686bac677e99869f1d62b99e5064c9d99af8bfde6a"
+
+[conda-packages.linux-x64."ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda"
+checksum = "sha256:5d46557214ed184381dafe835b7c94a474a1c3b307a08a250b1ea4779b44ffb3"
+
+[conda-packages.macos-arm64."ncurses-6.6-he64c551_1@c1b73878875fcef502c3d18f6926f84c"]
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda"
+checksum = "sha256:7024a48c8c0d0114ed4ab53c76bf9275d50e91ba7cea367a9aead638d3c29c68"
+
+[[tools."conda:htop"]]
+version = "3.5.3"
+backend = "conda:htop"
+specifiers = ["latest"]
+
+[tools."conda:htop".options]
+channel = "conda-forge"
+
+[tools."conda:htop"."platforms.linux-arm64"]
+checksum = "sha256:eb752fb1862909098b7dba71b769342fb5e6be8b3808837c5f8e72a94020edd5"
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/htop-3.5.3-hc79d7d1_1.conda"
+conda_deps = [
+    "libgcc-16.2.0-h205dda4_9@c0a10c7ebd82c33a94bf80669094e8e6",
+    "ncurses-6.6-h2b6f883_1@c0a10c7ebd82c33a94bf80669094e8e6",
+    "libnl-3.11.0-he30d5cf_1@c0a10c7ebd82c33a94bf80669094e8e6",
+    "_openmp_mutex-4.5-20_gnu@c0a10c7ebd82c33a94bf80669094e8e6",
+    "libgomp-16.2.0-h8acb6b2_9@c0a10c7ebd82c33a94bf80669094e8e6",
+]
+
+[tools."conda:htop"."platforms.linux-x64"]
+checksum = "sha256:5db7be4597d90abb7035fbe61f17aac4850d5fbf18c75b745392df9d560d3fef"
+url = "https://conda.anaconda.org/conda-forge/linux-64/htop-3.5.3-h45f7bd0_1.conda"
+conda_deps = [
+    "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
+    "libnl-3.11.0-hb03c661_1@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgcc-16.2.0-ha9f2e26_9@5ccb58a007fe5626d5765256a0c18b6f",
+    "_openmp_mutex-4.5-20_gnu@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgomp-16.2.0-he0feb66_9@5ccb58a007fe5626d5765256a0c18b6f",
+]
+
+[tools."conda:htop"."platforms.macos-arm64"]
+checksum = "sha256:1b6727595fd949e4fe8766eb6088258ecf29bf95a9c7615aa250ca84576840a5"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/htop-3.5.3-hf868849_1.conda"
+conda_deps = ["ncurses-6.6-he64c551_1@c1b73878875fcef502c3d18f6926f84c"]
+
+[[tools."conda:watch"]]
+version = "4.0.8"
+backend = "conda:watch"
+specifiers = ["latest"]
+
+[tools."conda:watch".options]
+channel = "conda-forge"
+
+[tools."conda:watch"."platforms.macos-arm64"]
+checksum = "sha256:2ed411d00b011528304f2becce62ea03224132a38154a92cfcc66e05fed707ea"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/watch-4.0.8-h6be81fd_0.conda"
+conda_deps = ["ncurses-6.6-he64c551_1@c1b73878875fcef502c3d18f6926f84c"]
+
 [[tools.fish]]
 version = "4.9.3"
 backend = "aqua:fish-shell/fish-shell"
@@ -426,3 +518,26 @@ checksum = "sha256:9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63
 url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898257654"
 provenance = "github-attestations"
+
+[[tools.watchexec]]
+version = "2.9.1"
+backend = "aqua:watchexec/watchexec"
+specifiers = ["latest"]
+
+[tools.watchexec."platforms.linux-arm64"]
+checksum = "sha256:5b1dd5a5b0c64712ef5116edf7d88fbbd1bb0ae9caf28f234f0fddfb5a62bf78"
+checksum_source = "mise-versions"
+url = "https://github.com/watchexec/watchexec/releases/download/v2.9.1/watchexec-2.9.1-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/watchexec/watchexec/releases/assets/869127215"
+
+[tools.watchexec."platforms.linux-x64"]
+checksum = "sha256:ce659e463db82ac6b21bf848c6c9009980f1d13547e66ad52739384d221b81c2"
+checksum_source = "mise-versions"
+url = "https://github.com/watchexec/watchexec/releases/download/v2.9.1/watchexec-2.9.1-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/watchexec/watchexec/releases/assets/869127199"
+
+[tools.watchexec."platforms.macos-arm64"]
+checksum = "sha256:9aeb8297f52d7abb2f65fcd202fe7ea69de59fd1fe9f66352ba38d5dc93e5eb5"
+checksum_source = "mise-versions"
+url = "https://github.com/watchexec/watchexec/releases/download/v2.9.1/watchexec-2.9.1-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/watchexec/watchexec/releases/assets/869127227"

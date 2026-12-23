@@ -6,15 +6,14 @@ Everything is declared in [`.config/mise/config.toml`](.config/mise/config.toml)
 
 - `[tools]`: command-line tools. They install into `$HOME`, so they don't need sudo. Exact versions and checksums are in `mise.lock`.
 - `[dotfiles]`: symlinks from `$HOME` into this repo.
-- `[bootstrap.packages]`: a few Homebrew packages that mise has no tool for (mac only).
+- `[bootstrap.packages]`: mac apps. These always install the latest version.
 
-Use the system package manager for GUI apps such as chrome, terminal emulators, nvidia stuff etc.
+On Linux, use the system package manager for GUI apps such as chrome, terminal emulators, nvidia stuff etc.
 
 ## Prerequisites (manual)
 
 - `git` and `curl`. Neovim also needs a C compiler, to build treesitter parsers (`xcode-select --install` or `build-essential`).
-- [wezterm](https://wezfurlong.org/wezterm/), on machines with a screen.
-- On Linux desktops, [keyd](https://github.com/rvaiya/keyd), with the following in `/etc/keyd/default.conf`:
+- On Linux desktops, [wezterm](https://wezfurlong.org/wezterm/) and [keyd](https://github.com/rvaiya/keyd), with the following in `/etc/keyd/default.conf`:
 
 ```
 [ids]
@@ -46,6 +45,7 @@ On remote servers, keep a session open and check that you can still log in from 
 mise bootstrap --update   # pull the latest dotfiles, then install and link anything new
 mise bootstrap status     # see what is missing or out of date
 mise use -g <tool>        # add a tool
+mise use -g conda:<name>  # same, for tools that are only on conda-forge (conda isn't needed)
 mise upgrade              # upgrade tools and mise.lock (commit the result)
 ```
 

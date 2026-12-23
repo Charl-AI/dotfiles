@@ -50,23 +50,20 @@ done
 
 PRJ_SEARCH_DIRS=("${PRJ_SEARCH_DIRS[@]:-${DEFAULT_SEARCH_DIRS[@]}}")
 
-directories=()
-
-for search_dir in "${PRJ_SEARCH_DIRS[@]}"; do
-  if [[ ! -d "$search_dir" ]]; then
-    continue # skip iteration if dir doesnt exist
-  fi
-  readarray -d '' dirs_found < <(find "$search_dir" -maxdepth 2 -type d -name ".git" -exec dirname {} \;)
-  directories+=("${dirs_found[@]}")
-done
+list_projects() {
+  for search_dir in "${PRJ_SEARCH_DIRS[@]}"; do
+    if [[ -d "$search_dir" ]]; then
+      find "$search_dir" -maxdepth 2 -type d -name ".git" -exec dirname {} \;
+    fi
+  done
+}
 
 if [[ "$list_directories" ]]; then
-  printf '%s\n' "${directories[@]}" | sed -e '/^\s*$/d'
-
+  list_projects
   exit 0
 fi
 
-selected_dir=$(printf '%s\n' "${directories[@]}" | sed -e '/^\s*$/d' | fzf)
+selected_dir=$(list_projects | fzf)
 
 if [[ -z "$selected_dir" ]]; then
   exit 1
