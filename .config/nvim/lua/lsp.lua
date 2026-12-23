@@ -1,13 +1,7 @@
--- LSP plugins
+-- LSP and formatting. The servers and formatters are installed by mise, and
+-- nvim-lspconfig provides the default config for each server
 
--- mason is for installing language servers
-require("mason").setup()
-vim.keymap.set("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "[m]ason (LSP installer)" })
-
-vim.lsp.config("luals", {
-  cmd = { "lua-language-server" },
-  filetypes = { "lua" },
-  root_markers = { ".luarc.json", ".luarc.jsonc", ".luacheckrc", ".stylua.toml", "stylua.toml", ".git" },
+vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
       runtime = { version = "LuaJIT" },
@@ -17,10 +11,7 @@ vim.lsp.config("luals", {
   },
 })
 
-vim.lsp.enable("luals")
-vim.lsp.enable("julials")
-vim.lsp.enable("ruff")
-vim.lsp.enable("ty")
+vim.lsp.enable({ "lua_ls", "julials", "ruff", "ty" })
 if vim.fn.executable("cargo") == 1 then -- its config fails without cargo
   vim.lsp.enable("rust_analyzer")
 end
@@ -61,7 +52,7 @@ require("conform").setup({
     if vim.g.disable_autoformat then
       return
     end
-    return { timeout_ms = 500, lsp_fallback = true }
+    return { timeout_ms = 500, lsp_format = "fallback" }
   end,
 })
 
@@ -123,7 +114,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   desc = "LSP actions",
   callback = function(event)
     vim.keymap.set("n", "K", hover_or_diagnostic, { buffer = event.buf, desc = "Hover" })
-    vim.keymap.set("n", "<leader>cl", "<cmd>LspInfo<cr>", { buffer = event.buf, desc = "[l]sp info" })
+    vim.keymap.set("n", "<leader>cl", "<cmd>checkhealth vim.lsp<cr>", { buffer = event.buf, desc = "[l]sp info" })
     vim.keymap.set("n", "<leader>ck", vim.lsp.buf.hover, { buffer = event.buf, desc = "[k] hover" })
     vim.keymap.set("n", "<leader>cR", vim.lsp.buf.rename, { buffer = event.buf, desc = "[R]ename" })
     vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { buffer = event.buf, desc = "[a]ction" })

@@ -23,7 +23,7 @@ uv = "latest"
 julia = { version = "latest", os = ["macos"] }
 
 # editors and documents
-neovim = "0.11" # 0.12+ needs the nvim-treesitter rewrite, so upgrade deliberately
+neovim = "0.13"
 helix = { version = "latest", os = ["macos"] }
 pandoc = { version = "latest", os = ["macos"] }
 
@@ -33,6 +33,7 @@ ruff = "latest"
 rust-analyzer = "latest"
 shfmt = "latest"
 stylua = "latest"
+tree-sitter = "latest" # builds nvim's parsers, along with a C compiler
 ty = "latest"
 "npm:bibtex-tidy" = "latest"
 "npm:prettier" = "latest"

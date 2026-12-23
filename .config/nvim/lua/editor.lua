@@ -1,30 +1,43 @@
 -- Plugins for improving the editor experience
 
-local function map(mode, lhs, rhs, opts)
-  local options = { noremap = true, silent = true }
-  if opts then
-    options = vim.tbl_extend("force", options, opts)
-  end
-  vim.keymap.set(mode, lhs, rhs, options)
-end
+local map = require("map")
 
 -- which-key provides hints/menus to visualise keybindings
 require("which-key").setup({ icons = { mappings = false } })
 
 -- treesitter is for syntax highlighting and smart text objects
-require("nvim-treesitter.configs").setup({
-  ensure_installed = { "bash", "json", "lua", "markdown", "python", "rust", "vim", "vimdoc", "yaml" },
-  auto_install = true,
-  highlight = { enable = true },
-  indent = { enable = true },
-  incremental_selection = {
-    enable = true,
-    keymaps = {
-      init_selection = "<CR>",
-      node_incremental = "<CR>",
-      node_decremental = "<BS>",
-    },
-  },
+local treesitter = require("nvim-treesitter")
+treesitter.install({ "bash", "json", "lua", "markdown", "python", "rust", "vim", "vimdoc", "yaml" })
+
+local function start_treesitter(buf, lang)
+  if not vim.api.nvim_buf_is_valid(buf) or not pcall(vim.treesitter.start, buf, lang) then
+    return
+  end
+  vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+
+  -- incremental selection
+  map({ "n", "x" }, "<CR>", function()
+    vim.treesitter.select("parent", vim.v.count1)
+  end, { buffer = buf, desc = "Expand selection" })
+  map("x", "<BS>", function()
+    vim.treesitter.select("child", vim.v.count1)
+  end, { buffer = buf, desc = "Shrink selection" })
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "Start treesitter, installing the parser first if needed",
+  callback = function(ev)
+    local lang = vim.treesitter.language.get_lang(ev.match)
+    if not lang or vim.bo[ev.buf].buftype ~= "" then
+      return
+    elseif vim.treesitter.language.add(lang) then
+      start_treesitter(ev.buf, lang)
+    elseif vim.list_contains(treesitter.get_available(), lang) then
+      treesitter.install(lang):await(vim.schedule_wrap(function()
+        start_treesitter(ev.buf, lang)
+      end))
+    end
+  end,
 })
 
 -- mini.nvim is a set of small utilities for improving the editor

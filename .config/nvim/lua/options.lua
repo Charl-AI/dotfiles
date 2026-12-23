@@ -44,21 +44,13 @@ opt.virtualedit = "block" -- Allow going past end of line in blockwise mode
 opt.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
-if vim.fn.has("nvim-0.9.0") == 1 then
-  opt.splitkeep = "screen"
-  opt.shortmess:append({ C = true, c = true })
-end
+opt.splitkeep = "screen"
+opt.shortmess:append({ C = true, c = true })
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0
 
-local function map(mode, lhs, rhs, opts)
-  local options = { noremap = true, silent = true }
-  if opts then
-    options = vim.tbl_extend("force", options, opts)
-  end
-  vim.keymap.set(mode, lhs, rhs, options)
-end
+local map = require("map")
 
 -- better up/down
 map("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
@@ -168,7 +160,7 @@ map({ "n", "v" }, "?", screen_search, { desc = "" })
 -- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
   pattern = "*",
 })
@@ -200,6 +192,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- scrolloff at end of file (based on Aasim-A/scrollEOF.nvim)
+-- NB: the built-in 'scrolloffpad' isn't the same, it jumps to centre the cursor
 local function check_eof_scrolloff()
   if vim.bo.buftype ~= "" then -- exclude all non-standard buffers
     return

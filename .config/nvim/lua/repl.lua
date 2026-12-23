@@ -1,12 +1,6 @@
 -- A minimalistic REPL using the inbuilt terminal emulator
 
-local function map(mode, lhs, rhs, opts)
-  local options = { noremap = true, silent = true }
-  if opts then
-    options = vim.tbl_extend("force", options, opts)
-  end
-  vim.keymap.set(mode, lhs, rhs, options)
-end
+local map = require("map")
 
 -- register filetypes to use with the REPL here.
 -- The keys are the filetypes and the values are

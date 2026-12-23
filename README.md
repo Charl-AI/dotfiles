@@ -49,6 +49,21 @@ mise use -g <tool>        # add a tool
 mise upgrade              # upgrade tools and mise.lock (commit the result)
 ```
 
+## Neovim
+
+Plugins are managed by the built-in `vim.pack`, with exact versions in `nvim-pack-lock.json`. They install on first start. Language servers and formatters come from mise.
+
+```vim
+:packupdate                 " review updates, then :write to apply (commit the lockfile)
+:packupdate ++lockfile      " match the lockfile, after pulling changes from another machine
+```
+
+The Julia language server needs installing separately:
+
+```bash
+julia --project=~/.julia/environments/nvim-lspconfig -e 'using Pkg; Pkg.add("LanguageServer")'
+```
+
 ## MacOS
 
 Apple laptops are great, but for a while I found MacOS frustrating. These are my current settings to alleviate the pain:
