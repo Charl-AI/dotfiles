@@ -46,7 +46,7 @@ ty = "latest"
 "~/.tmux.conf" = {}
 "~/.wezterm.lua" = {}
 "~/.zprofile" = {}
-"~/.config/fish" = {}
+"~/.config/fish/config.fish" = {} # just the file, as fish writes its own files next to it
 "~/.config/nvim" = {}
 "~/bin" = {}
 
@@ -55,7 +55,6 @@ ty = "latest"
 [bootstrap.packages]
 "brew:bash" = { os = "macos" } # macOS ships bash 3.2, which is too old for bin/prj
 "brew:fennel" = { os = "macos" }
-"brew:grep" = { os = "macos" }
 "brew:htop" = { os = "macos" }
 "brew:watch" = { os = "macos" }
 "brew:wget" = { os = "macos" }

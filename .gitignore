@@ -1,3 +1,0 @@
-# fish writes these itself (~/.config/fish links into this repo)
-.config/fish/fish_variables
-.config/fish/conf.d/fish_frozen_*.fish
