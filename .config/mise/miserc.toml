@@ -1,0 +1,11 @@
+# Only use mise for global tools: ignore the mise configs of any project I'm in.
+# To use a project's config: env MISE_IGNORED_CONFIG_PATHS= mise ...
+ignored_config_paths = [
+  "/**/mise.toml",
+  "/**/mise.*.toml",
+  "/**/.mise.toml",
+  "/**/.mise.*.toml",
+  "/**/.mise/**",
+  "/**/.config/mise.toml",
+  "/**/.tool-versions",
+]

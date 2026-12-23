@@ -32,7 +32,7 @@ if [ -d "$HOME/.local/bin" ]; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
-# add mise-installed tools to PATH (fish then does the full mise activation)
+# add mise-installed tools to PATH
 if [ -d "$HOME/.local/share/mise/shims" ]; then
   export PATH="$HOME/.local/share/mise/shims:$PATH"
 fi

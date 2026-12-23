@@ -39,6 +39,8 @@ mise won't overwrite existing files, such as the `~/.profile` that many Linux di
 
 On remote servers, keep a session open and check that you can still log in from a second one.
 
+mise is only used for global tools. [`miserc.toml`](.config/mise/miserc.toml) makes it ignore the mise configs of other projects, so that they can't change or break my tools. To use one anyway, run `env MISE_IGNORED_CONFIG_PATHS= mise run <task>`.
+
 ## Day to day
 
 ```bash
@@ -62,7 +64,7 @@ To change language servers for one project, use `:lsp enable` and `:lsp disable`
 
 ```lua
 vim.lsp.enable("ty", false)
-vim.lsp.enable("pyright") -- install it with the project's mise.toml or virtualenv
+vim.lsp.enable("pyright") -- uv add --dev pyright, then uv run nvim
 ```
 
 When nvim finds a new `.nvim.lua`, press `v` to view it, run `:trust`, then `:restart`.
