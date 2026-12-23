@@ -1,9 +1,0 @@
-\.git
-\.gitignore
-\.gitmodules
-
-^/.Brewfile
-^/install.sh
-^/README.*
-^/LICENSE.*
-^/COPYING

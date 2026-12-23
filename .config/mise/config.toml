@@ -1,0 +1,60 @@
+# Global mise config: the tools I use everywhere, and how to set up a machine.
+# ~/.config/mise links to this directory. See the README for usage.
+
+[settings]
+lockfile = true # exact versions and checksums live in mise.lock
+dotfiles.root = "~/dotfiles"
+
+[tools]
+# shell and terminal
+fish = "latest"
+tmux = "latest"
+fzf = "latest"
+ripgrep = "latest"
+
+# git
+gh = "latest"
+jj = "latest"
+lazygit = "latest"
+
+# languages
+node = "24"
+uv = "latest"
+julia = { version = "latest", os = ["macos"] }
+
+# editors and documents
+neovim = "0.11" # 0.12+ needs the nvim-treesitter rewrite, so upgrade deliberately
+helix = { version = "latest", os = ["macos"] }
+pandoc = { version = "latest", os = ["macos"] }
+
+# language servers and formatters (used by nvim)
+lua-language-server = "latest"
+ruff = "latest"
+rust-analyzer = "latest"
+shfmt = "latest"
+stylua = "latest"
+"npm:bibtex-tidy" = "latest"
+"npm:prettier" = "latest"
+"npm:pyright" = "latest"
+
+# Symlinks into this repo. An empty entry means "same path under dotfiles.root"
+[dotfiles]
+"~/.gitconfig" = {}
+"~/.profile" = {}
+"~/.ripgreprc" = {}
+"~/.tmux.conf" = {}
+"~/.wezterm.lua" = {}
+"~/.zprofile" = {}
+"~/.config/fish" = {}
+"~/.config/nvim" = {}
+"~/bin" = {}
+
+# Things that aren't available as mise tools. Linux servers generally have these
+# already, and installing them would need sudo, so this is mac only.
+[bootstrap.packages]
+"brew:bash" = { os = "macos" } # macOS ships bash 3.2, which is too old for bin/prj
+"brew:fennel" = { os = "macos" }
+"brew:grep" = { os = "macos" }
+"brew:htop" = { os = "macos" }
+"brew:watch" = { os = "macos" }
+"brew:wget" = { os = "macos" }

@@ -32,6 +32,11 @@ if [ -d "$HOME/.local/bin" ]; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
+# add mise-installed tools to PATH (fish then does the full mise activation)
+if [ -d "$HOME/.local/share/mise/shims" ]; then
+  export PATH="$HOME/.local/share/mise/shims:$PATH"
+fi
+
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
   # include .bashrc if it exists
@@ -41,11 +46,11 @@ if [ -n "$BASH_VERSION" ]; then
 fi
 
 # only hand over to fish in an interactive terminal (not scripts or Claude Code)
-# NB: check fish exists first, because a failed exec kills the login shell,
-# which would lock us out of machines without fish
+# NB: check that fish really runs first, because a failed exec kills the login
+# shell, which would lock us out of machines where fish is missing or broken
 case $- in
   *i*)
-    if [ -t 0 ] && [ -z "$CLAUDECODE" ] && command -v fish >/dev/null 2>&1; then
+    if [ -t 0 ] && [ -z "$CLAUDECODE" ] && fish --version >/dev/null 2>&1; then
       exec fish
     fi
     ;;

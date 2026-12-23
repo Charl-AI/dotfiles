@@ -1,16 +1,20 @@
 # dotfiles
 
-Dotfiles for my custom settings and a script for installing them.
+My dotfiles, plus the tools I use, managed by [mise](https://mise.jdx.dev).
 
-The general idea is to use homebrew to manage most of my command-line tools. Running the `install.sh` script allows us to use the `.Brewfile` to declaratively build my dependencies. All old packages not specified in the brewfile will be cleaned up. This is my attempt at making a poor-man's nix; see [this blog](https://matthiasportzel.com/brewfile/) for the inspiration behind it.
+Everything is declared in [`.config/mise/config.toml`](.config/mise/config.toml):
 
-Use the system package manager for installing GUI apps such as chrome, terminal emulators, nvidia stuff etc.
+- `[tools]`: command-line tools. They install into `$HOME`, so they don't need sudo. Exact versions and checksums are in `mise.lock`.
+- `[dotfiles]`: symlinks from `$HOME` into this repo.
+- `[bootstrap.packages]`: a few Homebrew packages that mise has no tool for (mac only).
+
+Use the system package manager for GUI apps such as chrome, terminal emulators, nvidia stuff etc.
 
 ## Prerequisites (manual)
 
-- Install [wezterm](https://wezfurlong.org/wezterm/)
-- Install [homebrew/linuxbrew](https://docs.brew.sh/Homebrew-on-Linux) and its dependencies (`curl`, `build-essential`, etc.)
-- Install [keyd](https://github.com/rvaiya/keyd), and add the following to `/etc/keyd/default.conf`:
+- `git` and `curl`. Neovim also needs a C compiler, to build treesitter parsers (`xcode-select --install` or `build-essential`).
+- [wezterm](https://wezfurlong.org/wezterm/), on machines with a screen.
+- On Linux desktops, [keyd](https://github.com/rvaiya/keyd), with the following in `/etc/keyd/default.conf`:
 
 ```
 [ids]
@@ -25,36 +29,25 @@ capslock = overload(control, esc)
 
 ## Installation
 
-Install this repo in `$HOME`:
-
 ```bash
-cd $HOME
-git clone https://github.com/Charl-AI/dotfiles.git
+curl -fsSL https://mise.run | sh
+~/.local/bin/mise bootstrap --from https://github.com/Charl-AI/dotfiles.git --from-dir ~/dotfiles --config-dir .config/mise
 ```
 
-Next, use the install script to set everything up.
+This clones the repo to `~/dotfiles`, links `~/.config/mise` to it, then installs and links everything. Add `--dry-run` to preview (on a new machine, that only shows the clone). If `~/dotfiles` already exists, it is used as it is.
+
+mise won't overwrite existing files, such as the `~/.profile` that many Linux distros create. Add `--force-dotfiles` to replace them; the old ones are kept in `~/.local/state/mise/dotfiles-backups`.
+
+On remote servers, keep a session open and check that you can still log in from a second one.
+
+## Day to day
 
 ```bash
-cd $HOME/dotfiles
-chmod +x ./install.sh
-./install.sh
+mise bootstrap --update   # pull the latest dotfiles, then install and link anything new
+mise bootstrap status     # see what is missing or out of date
+mise use -g <tool>        # add a tool
+mise upgrade              # upgrade tools and mise.lock (commit the result)
 ```
-
-The install script does two things: it syncs your packages with the contents of `.Brewfile`, and it symlinks all dotfiles to the appropriate places. You can run either stage separately by passing the following arguments (see `./install.sh --help` also):
-
-```bash
-# Stage 1: sync packages with `.Brewfile`
-./install.sh -p
-
-# Stage 2: symlink dotfiles
-./install.sh -d
-```
-
-NB: on some machines, you may not have `brew` available and may not be able to have it installed (work/organisation machines). In this case, simply manually install the packages through other means (binaries, apt, etc.). Then, just run `./install.sh -d` to symlink the dotfiles and avoid managing packages with `brew`.
-
-## Updating
-
-To update, simply pull the latest version of the repo and re-run the install script. It is not always necessary to perform the latter step, but the script is idempotent, so doing so won't create any problems.
 
 ## MacOS
 

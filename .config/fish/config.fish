@@ -31,6 +31,15 @@ function conda
     echo "No conda installation found in $CONDA_PATH"
 end
 
+# tools installed by mise (see ~/.config/mise/config.toml)
+if type -q mise
+    if status is-interactive
+        mise activate fish | source
+    else
+        mise activate fish --shims | source
+    end
+end
+
 # to use GNU utils instead of BSD utils
 if test -d "$HOMEBREW_PREFIX/opt/grep/libexec/gnubin"
     set --global --export PATH $HOMEBREW_PREFIX/opt/grep/libexec/gnubin $PATH

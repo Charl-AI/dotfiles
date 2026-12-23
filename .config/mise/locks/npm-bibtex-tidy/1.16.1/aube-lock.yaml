@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      bibtex-tidy:
+        specifier: 1.16.1
+        version: 1.16.1
+
+packages:
+
+  bibtex-tidy@1.16.1:
+    resolution: {integrity: sha512-oC8FIOmTzdqVfAgJButKc1MQyBHIxB+B26SpHq8GmDnI3siEzfnZeAmnroyBUyMo7qUWwEEYMOEkrXqsPEhMLg==}
+    engines: {node: '>12'}
+    hasBin: true
+
+snapshots:
+
+  bibtex-tidy@1.16.1: {}
